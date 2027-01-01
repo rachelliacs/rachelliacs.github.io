@@ -1,29 +1,25 @@
 // Colors
 $color-primary: #D6D1FA;
-$color-secondary: #9498AF;
 $color-background: #EBEEFF;
-$color-dark: #717184;
-$color-black: #131316;
-$color-footer-text: #F5F7FF;
+$color-white: #FFFFFF;
+$color-muted: #9498AF; // regular text
+$color-name: #717184; // headings
+$color-border: #C3C0E6;
 
 // Bootstrap settings (these names come from Bootstrap)
 $primary: $color-primary;
-$secondary: $color-secondary;
-
 $body-bg: $color-background;
-$body-color: $color-secondary;
+$body-color: $color-muted;
 $font-family-base: 'Sofia Pro', sans-serif;
 $paragraph-margin-bottom: 0;
 
-$link-color: $color-primary;
+$link-color: $color-name;
 $link-decoration: none;
 
-$headings-color: $color-black;
+$headings-color: $color-name;
 $headings-font-weight: 600;
 $headings-margin-bottom: 0;
 $h1-font-size: 6rem;
 $h2-font-size: 3rem;
-$h3-font-size: 2.25rem;
-$h4-font-size: 2rem;
-$h5-font-size: 1.5rem;
-$h6-font-size: 1.25rem;
+$h3-font-size: 1.125rem;
+$h4-font-size: 1.125rem;

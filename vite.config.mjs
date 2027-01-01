@@ -1,9 +1,13 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import autoprefixer from 'autoprefixer';
+import { blog } from './blog.mjs';
+
+const src = resolve(import.meta.dirname, 'src');
 
 export default defineConfig({
-  root: resolve(import.meta.dirname, 'src'),
+  root: src,
+  plugins: [blog(src)],
   build: {
     outDir: resolve(import.meta.dirname, 'dist'),
     emptyOutDir: true,

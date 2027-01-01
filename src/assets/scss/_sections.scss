@@ -1,206 +1,204 @@
-// Shared by all sections
-.section-title {
+// Intro
+section.intro {
+  padding-top: 72px;
+  padding-bottom: 72px;
+
+  h1 {
+    color: $color-name;
+    letter-spacing: -.01em;
+  }
+
+  // The line next to your name
+  h1 span {
+    color: $color-muted;
+    font-size: calc(1.425rem + 2.1vw); // smaller on small screens
+
+    @media (min-width: 1200px) {
+      font-size: 3rem;
+    }
+  }
+}
+
+.intro-hello {
+  color: $color-primary;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+}
+
+.intro-text {
+  max-width: 720px;
+  margin-top: 24px;
+  color: $color-muted;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+// Projects
+.projects {
+  display: grid;
+  gap: 16px;
+}
+
+.project {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  color: $color-muted;
+  background-color: $color-white;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: left top;
+  }
+
+  .centered {
+    object-position: center;
+  }
+}
+
+.project-large {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  img {
+    height: 100%;
+    min-height: 260px;
+  }
+}
+
+.project-small img {
+  height: auto;
+  aspect-ratio: 2.2;
+  // Hides the browser bar, scrollbar and taskbar in the screenshots
+  object-position: left 56%;
+  transform: scale(1.03);
+  transform-origin: left center;
+}
+
+.project-text {
+  padding: 16px 20px 20px;
+}
+
+.strong {
+  margin-top: 8px;
+  color: $color-name;
+  font-weight: 500;
+}
+
+.tags {
   display: flex;
-  align-items: baseline;
-  white-space: nowrap;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
 
-  h2 {
-    color: $color-dark;
+  span {
+    padding: 2px 10px;
+    border-radius: 4px;
+    background-color: $color-background;
+    font-size: 14px;
   }
-
-  h3 {
-    color: $color-secondary;
-  }
 }
 
-.section-title-decoration {
-  align-self: center;
-  width: 100%;
-  height: 1px;
-  margin-top: 24px;
-  margin-left: 24px;
-  background-color: $color-primary;
+.links {
+  margin-top: 12px;
+  font-weight: 600;
 }
 
-.section-description {
-  margin-top: 24px;
+.subheading {
+  margin: 48px 0 24px;
+  font-size: 2rem;
 }
 
-.section-content {
-  margin-top: 48px;
+// Rows with a date on the left: Experience and Blog
+.row-item {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-top: 1px solid $color-border;
+  color: $color-muted;
+}
+
+// The heading already has a line, so the first row does not need one
+.row-item:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.hobby-text {
+  margin-bottom: 20px;
+}
+
+// Skills
+.card-box {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background-color: $color-white;
 }
 
 // About
-.section-about {
-  .section-subtitle {
-    @include text(24px, 32px);
-    color: $color-primary;
-  }
-
-  .section-title {
-    display: inline;
-    white-space: normal;
-
-    h1 {
-      color: $color-dark;
-    }
-
-    h2 {
-      color: $color-secondary;
-    }
-  }
-
-  .section-description {
-    p {
-      @include text(20px, 28px);
-      max-width: 70%;
-    }
-
-    img {
-      width: 200px;
-      height: 100px;
-      border-radius: 50px 0;
-      object-fit: cover;
-    }
-  }
-
-  .section-description__about {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-  }
-}
-
-// Journey
-.journeys {
-  display: flex;
-  flex-direction: column;
-  row-gap: 32px;
-}
-
-.journey-item {
-  display: flex;
-  align-items: flex-start;
-  column-gap: 24px;
-}
-
-.journey-time {
-  @include text(20px, 28px, 700);
-  flex: 0 0 120px;
-  color: $color-primary;
-}
-
-.journey-desc {
-  flex: 1;
-  color: $color-secondary;
-
-  a {
-    color: $color-dark;
-  }
-}
-
-// Works
-.section-works {
-  padding-bottom: 150px;
-}
-
-.works {
-  display: flex;
-  flex-direction: column;
-  row-gap: 48px;
-}
-
-.work-item {
-  display: flex;
+.about {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
   align-items: center;
-  justify-content: space-between;
+
+  h2 {
+    margin-bottom: 8px;
+  }
+
+  h3 {
+    margin-top: 12px;
+  }
 }
 
-.work-image {
-  width: 46%;
-  height: 300px;
-  border-radius: 50px 0;
+.photo {
+  width: 240px;
+  aspect-ratio: 1; // square, like the original photo
+  border-radius: 60px 0;
   object-fit: cover;
 }
 
-.work-details {
-  display: flex;
-  flex: 0 0 42%;
-  flex-direction: column;
-  row-gap: 16px;
-
-  .section-subtitle {
-    @include text(16px, 24px, 700);
-    color: $color-primary;
-  }
-
-  .section-title {
-    align-items: center;
-    color: $color-dark;
-
-    span {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-left: 16px;
-    }
-
-    i {
-      color: currentColor;
-    }
-  }
-}
-
 // Contact
-.section-contact .section-description {
-  margin-top: 0;
-  margin-bottom: 24px;
-}
-
 .contact {
-  display: flex;
-  gap: 64px;
-}
-
-.contact-card {
-  margin: auto;
-  padding: 32px 64px;
+  padding: 40px;
   border-radius: 50px 0;
+  color: $color-name;
   background-color: $color-primary;
-}
 
-.contact-img {
-  flex-grow: 1;
-  border-radius: 8px;
-  overflow: hidden;
+  h2 {
+    margin-bottom: 8px;
+  }
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  // The box is already purple, so its main button uses the page color
+  .button-main {
+    border-color: $color-background;
+    background-color: $color-background;
   }
 }
 
-.form-row {
-  display: flex;
-  gap: 32px;
-  margin-bottom: 16px;
-}
+// Phones
+@media (max-width: 767px) {
+  section.intro {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
 
-.form-item {
-  flex-grow: 1;
-}
+  .project-large, .row-item, .about {
+    grid-template-columns: 1fr;
+  }
 
-.form-label {
-  margin-bottom: 8px;
-  color: $color-secondary;
-  font-weight: 700;
-  line-height: 1.14;
-}
+  .project-large img {
+    height: 200px;
+    min-height: 0;
+  }
 
-.form-input {
-  width: 100%;
-  padding: 8px 12px;
-  border: none;
-  border-radius: 8px;
+  .contact {
+    padding: 28px 24px;
+  }
 }

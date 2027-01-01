@@ -1,134 +1,164 @@
-// Page
-.page-wrap {
-  position: relative;
-  min-height: 100vh;
+// Centers the content and leaves room for the side links
+.wrap {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding-right: 128px;
+  padding-left: 128px;
 }
 
-section, .section {
-  position: relative;
-  width: 100%;
-  padding: 80px 0;
-  overflow: hidden;
+section.wrap {
+  padding-top: 40px;
+  padding-bottom: 40px;
 }
 
-.container {
-  width: 100%;
+// Header
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: $color-background;
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; // keeps the menu in the middle
+  align-items: center;
   max-width: 1440px;
+  min-height: 94px;
   margin: 0 auto;
   padding: 0 64px;
 }
 
-.container-inner {
-  padding: 0 64px;
+.logo {
+  display: block;
+  height: 20px;
 }
 
-// Header
-.section-navbar {
-  position: sticky;
-  inset: 0% auto auto;
-  z-index: 1000;
-  padding: 24px 0;
-  background-color: $color-background;
-}
-
-.navbar {
+.menu {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0;
-}
-
-.navbar-brand {
-  width: auto;
-  max-height: 20px;
-  margin: 0;
-  padding: 0;
-}
-
-.navbar-menu {
-  display: inline-flex;
-  column-gap: 32px;
-  margin: 0;
-  padding: 0;
-  list-style: none inside;
-}
-
-.navbar-menu-link {
-  @include text(16px, 24px);
+  gap: 32px;
 
   a {
-    color: $color-secondary;
+    color: $color-muted;
+    font-weight: 700;
   }
 }
 
-// Footer
-.section-footer {
-  margin-top: auto;
-  padding: 24px 0;
-  background-color: $color-dark;
-}
-
-.footer {
-  @include text(16px, 24px);
-  color: $color-footer-text;
-  text-align: center;
-}
-
-// Buttons
-.btn-primary {
-  @include text(16px, 24px);
-  padding: 8px 16px 10px;
-  border: 2px solid $color-secondary;
-  border-radius: 8px;
-  color: $color-dark;
-  background-color: $color-background;
-}
-
-.btn-primary-small {
-  @include text(14px, 16px);
-  padding: 4px 12px 5px;
-  border: 2px solid $color-background;
-  border-radius: 8px;
-  color: $color-dark;
-  background-color: $color-background;
-}
-
-// Social links and email fixed to the sides of the page
-.cta-content {
+// Side links
+.side {
   position: fixed;
   bottom: 150px;
-  z-index: 10;
+  z-index: 5;
+  color: $color-primary;
+}
 
-  &::before {
-    content: " ";
-    width: 2px;
-    height: 20px;
-    color: $color-dark;
+.side-left {
+  left: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: 32px;
+  line-height: 1;
+
+  a {
+    color: inherit;
   }
 }
 
-.cta-content-left {
-  left: 64px;
-}
-
-.cta-content-right {
+.side-right {
   right: 64px;
-  transform: rotate(90deg) translateX(0%) translateY(25%);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  transform: rotate(90deg) translateY(25%);
   transform-origin: right;
 }
 
-.cta-links {
+// Buttons
+.buttons {
   display: flex;
-  flex-direction: column;
-  row-gap: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
 }
 
-.cta-link {
-  width: 32px;
-  height: 32px;
+.button {
+  padding: 8px 20px;
+  border: 2px solid $color-muted;
+  border-radius: 8px;
+  color: $color-name;
+  font-weight: 500;
 }
 
-.cta-mail {
-  @include text(24px, 32px);
+.button-main {
+  border-color: $color-primary;
+  color: $color-name;
+  background-color: $color-primary;
+}
+
+// Three equal columns
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+// Footer
+.footer {
+  margin-top: 40px;
+  padding: 20px;
+  color: $color-white;
+  background-color: $color-name;
+  font-size: 14px;
+  text-align: center;
+}
+
+// Tablets
+@media (max-width: 991px) {
+  .wrap {
+    padding-right: 72px;
+    padding-left: 72px;
+  }
+
+  .header-inner {
+    padding: 0 24px;
+  }
+
+  .side-left {
+    left: 20px;
+  }
+
+  .side-right {
+    right: 24px;
+  }
+}
+
+// Phones
+@media (max-width: 767px) {
+  .wrap {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .header-inner {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    min-height: 0;
+    padding: 16px 20px;
+  }
+
+  .side {
+    display: none;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
