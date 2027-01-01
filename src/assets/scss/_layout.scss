@@ -176,9 +176,14 @@ section.wrap {
 
   .header-inner {
     grid-template-columns: 1fr;
-    gap: 4px;
+    gap: 2px;
     min-height: 0;
-    padding: 10px 20px;
+    padding: 8px 20px 0;
+  }
+
+  section.wrap {
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
 
   .side {
@@ -186,10 +191,16 @@ section.wrap {
   }
 
   .menu {
-    flex-wrap: wrap;
-    gap: 4px 8px;
-    font-size: 14px;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: clamp(13px, 4vw, 15px);
     white-space: nowrap;
+
+    // Taller links are easier to tap, the marker stays behind the words
+    a {
+      padding: 6px 0;
+      background-origin: content-box;
+    }
   }
 
   .grid {
