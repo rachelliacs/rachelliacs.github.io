@@ -19,11 +19,15 @@
   stroke-linejoin: round;
 }
 
-// Anything visitors can drag
+// Everything placed on the board
 .item {
   position: relative;
   z-index: 2;
-  cursor: grab;
+
+  // Only loose notes and circles can be dragged
+  &.note, &.circle {
+    cursor: grab;
+  }
 
   &.held {
     z-index: 6;

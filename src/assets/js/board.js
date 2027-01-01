@@ -146,12 +146,16 @@ board.addEventListener('click', (event) => {
 });
 
 // ---------- Dragging ----------
+// Pictures and links should not follow the mouse as a ghost copy
+document.addEventListener('dragstart', (event) => {
+  if (event.target.closest?.('img, a')) event.preventDefault();
+});
+
+// Only loose notes and circles can be moved. Cards, websites and photos stay in place.
 // Mouse only, so scrolling on phones keeps working
-board.querySelectorAll('.item').forEach((item) => {
+board.querySelectorAll('.note, .circle').forEach((item) => {
   let x = 0;
   let y = 0;
-
-  item.addEventListener('dragstart', (event) => event.preventDefault());
 
   item.addEventListener('pointerdown', (down) => {
     if (down.pointerType === 'touch' || down.button) return;
