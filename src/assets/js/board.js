@@ -1,5 +1,22 @@
-// Makes the home page work like a board: arrows, calm animations, stamps on click, and dragging with a mouse
+// Makes the home page work like a board: menu highlight, arrows, calm animations, stamps on click, and dragging with a mouse
 const board = document.querySelector('.board');
+
+// ---------- Menu ----------
+// Highlights the section you are reading
+const menuLinks = [...document.querySelectorAll('.menu a')];
+
+const markMenu = () => {
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  const reached = menuLinks.filter((link) => document.querySelector(link.hash).getBoundingClientRect().top < innerHeight * 0.4);
+  const current = atEnd ? menuLinks.at(-1) : reached.at(-1);
+  menuLinks.forEach((link) => {
+    if (link === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+};
+
+addEventListener('scroll', markMenu, { passive: true });
+markMenu();
 
 // ---------- Arrows ----------
 // Steps and journey notes point to the next one. Anything with data-to="..." points to that element.

@@ -1,9 +1,12 @@
 html {
-  scroll-padding-top: 88px; // keeps headings clear of the sticky header
+  scroll-padding-top: 68px; // keeps headings clear of the sticky header
 }
 
+// The dotted board behind every page
 body {
   min-height: 100vh;
+  background-image: radial-gradient($color-dots 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
 }
 
 a {

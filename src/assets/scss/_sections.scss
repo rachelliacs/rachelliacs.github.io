@@ -1,9 +1,7 @@
-// Board: the dotted background of the home page
+// Board: holds everything that can be moved
 .board {
   position: relative;
   overflow: clip; // things dragged to the edge never make the page scroll sideways
-  background-image: radial-gradient($color-dots 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
 }
 
 // The arrows are drawn by assets/js/board.js

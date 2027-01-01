@@ -17,6 +17,18 @@ section.wrap {
   top: 0;
   z-index: 10;
   background-color: $color-background;
+
+  // A thin line that appears once you scroll (browsers without this feature show no line)
+  @supports (animation-timeline: scroll()) {
+    border-bottom: 1px solid transparent;
+    animation: header-line linear both;
+    animation-timeline: scroll();
+    animation-range: 0 80px;
+  }
+}
+
+@keyframes header-line {
+  to { border-color: $color-primary; }
 }
 
 .header-inner {
@@ -24,7 +36,7 @@ section.wrap {
   grid-template-columns: 1fr auto 1fr; // keeps the menu in the middle
   align-items: center;
   max-width: 1440px;
-  min-height: 94px;
+  min-height: 68px;
   margin: 0 auto;
   padding: 0 64px;
 }
@@ -41,6 +53,14 @@ section.wrap {
   a {
     color: $color-muted;
     font-weight: 700;
+    // Marker pen behind the section you are reading
+    background: linear-gradient($color-primary, $color-primary) 0 90% / 0 45% no-repeat;
+    transition: background-size .5s ease, color .5s ease, opacity .2s ease;
+  }
+
+  [aria-current] {
+    color: $color-name;
+    background-size: 100% 45%;
   }
 }
 
@@ -105,12 +125,26 @@ section.wrap {
 
 // Footer
 .footer {
-  margin-top: 40px;
-  padding: 20px;
-  color: $color-white;
-  background-color: $color-name;
+  padding: 24px 0 32px;
   font-size: 14px;
-  text-align: center;
+
+  a {
+    font-weight: 600;
+  }
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 20px;
+  border-top: 1px solid $color-primary;
+
+  nav {
+    display: flex;
+    gap: 24px;
+  }
 }
 
 // Tablets
@@ -142,9 +176,9 @@ section.wrap {
 
   .header-inner {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 4px;
     min-height: 0;
-    padding: 16px 20px;
+    padding: 10px 20px;
   }
 
   .side {
