@@ -112,7 +112,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 // ---------- Stamps ----------
-// Every click leaves a flower, then a heart, then a flower...
+// Every click leaves a flower, then a heart, then a flower... Each one fades away by itself.
 const stamps = document.querySelector('#stamps').content.children;
 let count = 0;
 
@@ -125,6 +125,7 @@ board.addEventListener('click', (event) => {
   stamp.style.top = `${event.clientY - origin.top}px`;
   stamp.style.rotate = `${Math.random() * 30 - 15}deg`;
   board.append(stamp);
+  setTimeout(() => stamp.remove(), 3600); // the CSS fades it out just before this
 });
 
 // ---------- Dragging ----------

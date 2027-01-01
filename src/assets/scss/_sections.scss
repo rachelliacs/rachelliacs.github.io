@@ -75,7 +75,7 @@
   width: 46px;
   translate: -50% -50%;
   pointer-events: none;
-  animation: pop .25s ease-out;
+  animation: pop .25s ease-out, fade-away .8s ease-in 2.8s forwards;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -85,6 +85,10 @@
 @keyframes pop {
   from { scale: 0; }
   70% { scale: 1.2; }
+}
+
+@keyframes fade-away {
+  to { opacity: 0; }
 }
 
 // Colors for notes, circles, tape and labels
