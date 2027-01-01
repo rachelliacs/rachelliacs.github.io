@@ -432,10 +432,14 @@ section.intro {
   }
 }
 
-// Contact: a speech bubble coming from the photo
+// Contact: a speech bubble coming from the photo, with the footer inside
+#contact {
+  padding-bottom: 32px;
+}
+
 .contact {
   position: relative;
-  padding: 48px 56px;
+  padding: 48px 56px 28px;
   border-radius: 40px;
   color: $color-name;
   background-color: $color-primary;
@@ -448,6 +452,17 @@ section.intro {
   .button-main {
     border-color: $color-background;
     background-color: $color-background;
+  }
+
+  .footer-row {
+    margin-top: 48px;
+    border-color: $color-background;
+    font-size: 14px;
+
+    a {
+      color: $color-name;
+      font-weight: 600;
+    }
   }
 }
 
