@@ -2,7 +2,7 @@
 title: Fenomena Cosplay Karakter Anime di Ruang Publik
 date: 2026-12-01
 summary: An essay in Indonesian about how social media shapes the way we dress and behave.
-author: Hanna Lusi Pratiwi & Rachellia Citra Suryaningsih
+author: Hanna & Rachel
 language: id
 ---
 
