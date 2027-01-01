@@ -573,35 +573,40 @@ section.intro {
 
   .ideas {
     width: 100%;
-    max-width: 340px;
-    height: 262px;
+    max-width: 290px;
+    height: 196px;
 
     .note {
-      top: 84px;
+      top: 64px;
       right: 0;
       left: auto;
-      width: min(134px, 37vw);
-      padding: 14px 16px;
+      width: 124px;
+      padding: 12px;
+      font-size: 14px;
     }
   }
 
   .circle {
     top: 0;
-    width: min(120px, 33vw);
-    height: min(120px, 33vw);
-    padding: 6px;
-    font-size: min(15px, 4.1vw);
+    width: 92px;
+    height: 92px;
+    padding: 0;
+    font-size: 12.5px;
 
     & + & {
-      top: 140px;
+      top: 104px;
       left: 0;
     }
   }
 
   .cursor {
-    top: 180px;
-    right: 4px;
+    top: 122px;
+    right: -4px;
     left: auto;
+
+    span {
+      font-size: 13px;
+    }
   }
 
   .frame {

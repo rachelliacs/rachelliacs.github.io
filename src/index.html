@@ -25,7 +25,9 @@
     <header class="header">
       <div class="header-inner">
         <a href="#top"><img src="assets/media/images/rachelliacs-logo.svg" class="logo" alt="rachelliacs" /></a>
-        <nav class="menu" aria-label="Main">
+        <!-- Phones: this button opens the menu -->
+        <button type="button" class="menu-button" popovertarget="menu" aria-label="Menu"><span></span></button>
+        <nav class="menu" id="menu" aria-label="Main" popover>
           <a href="#projects">My Work</a>
           <a href="#experience">My Journey</a>
           <a href="#about">About Me</a>

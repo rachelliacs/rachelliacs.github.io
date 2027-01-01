@@ -15,6 +15,11 @@ const markMenu = () => {
   });
 };
 
+// On phones, choosing a section closes the menu
+document.querySelector('.menu').addEventListener('click', (event) => {
+  if (event.target.closest('a')) event.currentTarget.hidePopover?.();
+});
+
 addEventListener('scroll', markMenu, { passive: true });
 markMenu();
 
