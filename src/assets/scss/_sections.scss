@@ -129,10 +129,6 @@
     object-fit: cover;
     object-position: left top;
   }
-
-  .centered {
-    object-position: center;
-  }
 }
 
 .card-text {
@@ -272,9 +268,14 @@ section.intro {
   grid-template-columns: 1.15fr 1fr;
   align-items: center;
 
+  > a {
+    height: 100%;
+  }
+
   img {
     height: 100%;
     aspect-ratio: 1.9;
+    object-position: center;
   }
 
   .card-text {
@@ -344,11 +345,17 @@ section.intro {
   }
 
   img {
-    aspect-ratio: 2.2;
-    // Hides the browser bar, scrollbar and taskbar in the screenshots
-    object-position: left 56%;
-    scale: 1.03;
+    aspect-ratio: 1.9;
   }
+}
+
+// Says what I did on the internship websites
+.my-part {
+  width: fit-content;
+  max-width: 620px;
+  margin: 0 auto 44px;
+  text-align: center;
+  text-wrap: balance;
 }
 
 // My Hobby
@@ -432,7 +439,6 @@ section.intro {
     border-radius: 2px;
     object-fit: cover;
     object-position: center;
-    scale: none;
   }
 }
 
