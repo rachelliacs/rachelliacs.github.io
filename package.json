@@ -1,0 +1,24 @@
+{
+  "name": "rachels-portfolio",
+  "version": "1.0.0",
+  "description": "a passionate front-end web developer",
+  "main": "index.js",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "author": "rachelliacs",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "autoprefixer": "^10.4.8",
+    "sass-embedded": "^1.109.0",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@popperjs/core": "^2.11.5",
+    "aos": "^2.3.4",
+    "bootstrap": "^5.2.0",
+    "jquery": "^3.6.0"
+  }
+}
