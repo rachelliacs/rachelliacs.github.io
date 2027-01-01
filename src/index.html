@@ -37,100 +37,160 @@
     </div>
     <a href="mailto:rachelliacitra@gmail.com" class="side side-right">rachelliacitra@gmail.com</a>
 
-    <main id="top">
+    <main id="top" class="board">
+      <svg class="arrows" aria-hidden="true"></svg>
+
       <!-- Intro -->
       <section class="wrap intro">
-        <p class="intro-hello">Hi! My name is</p>
-        <h1>Rachel. <span>a junior web developer</span></h1>
-        <p class="intro-text">I’m an Islamic community development student based in Surabaya, Indonesia. I believe we can bring community development websites to life, turning ideas that could genuinely help people into something real and usable.</p>
-        <div class="buttons">
-          <a href="#projects" class="button button-main">View Projects</a>
+        <div>
+          <p class="intro-hello">Hi! My name is</p>
+          <h1>Rachel. <span>a junior web developer</span></h1>
+          <p class="intro-text">I’m an Islamic community development student based in Surabaya, Indonesia. I believe we can bring community development websites to life, turning ideas that could genuinely help people into something real and usable.</p>
+          <div class="buttons">
+            <a href="#projects" class="button button-main">View Projects</a>
+          </div>
+        </div>
+        <div class="ideas">
+          <div class="item circle" data-to="#idea">Web Development</div>
+          <div class="item circle mauve" data-to="#idea">Community Development</div>
+          <div class="item note sage" id="idea">Something real and usable</div>
+          <div class="cursor" aria-hidden="true">
+            <svg viewBox="0 0 20 22"><path d="M2 2l16 8-7 2-3 8z" fill="#A79DE8" stroke="#fff" stroke-width="1.5" /></svg>
+            <span>Rachel</span>
+          </div>
         </div>
       </section>
 
       <!-- Projects -->
       <section class="wrap" id="projects">
         <h2 class="heading"><small>My Body of</small> Work</h2>
-        <div class="projects">
-          <article class="project project-large" data-aos="fade-up">
-            <img src="assets/media/images/ClientBridge.png" alt="ClientBridge table of worker numbers by industry in Indonesia" />
-            <div class="project-text">
-              <h3>ClientBridge</h3>
-              <p>A Python client that turns data from Indonesia’s official statistics API (BPS) into clean rows.</p>
-              <p class="strong">Helps job seekers compare how many people work in each field.</p>
-              <p class="tags"><span>Python</span><span>REST API</span></p>
-              <p class="links"><a href="https://rachelliacs.github.io/clientbridge/home.html">Demo</a> · <a href="https://github.com/rachelliacs/clientbridge">Code</a></p>
-            </div>
-          </article>
 
-          <article class="project project-large" data-aos="fade-up">
-            <img src="assets/media/images/TumbasNasi.png" class="centered" alt="Tumbas Nasi start screen" />
-            <div class="project-text">
-              <h3>Tumbas Nasi</h3>
-              <p>A rice-ordering dashboard for a dorm.</p>
-              <p class="strong">Keeps orders, payments and weekly records in one place.</p>
-              <p class="tags"><span>JavaScript</span><span>Google Sheets</span></p>
-              <p class="links"><a href="https://github.com/rachelliacs/tumbasnasi">Code</a></p>
+        <div class="frame">
+          <h3 class="label">1. Projects</h3>
+          <div class="project">
+            <article class="item card-box project-card" data-aos="fade-up">
+              <img src="assets/media/images/ClientBridge.png" alt="ClientBridge table of worker numbers by industry in Indonesia" />
+              <div class="card-text">
+                <h4>ClientBridge</h4>
+                <p>A Python client and dashboard for Indonesia’s official statistics API (BPS).</p>
+                <p class="tags"><span>Python</span><span>REST API</span><span>Streamlit</span></p>
+                <p class="links"><a href="https://rachelliacs.github.io/clientbridge/home.html">Demo</a> · <a href="https://github.com/rachelliacs/clientbridge">Code</a></p>
+              </div>
+            </article>
+            <div class="steps">
+              <div class="item note mauve">
+                <h5>Problem</h5>
+                <p>AI is changing the job market, and it’s hard for job seekers to tell which fields are stable.</p>
+              </div>
+              <div class="item note">
+                <h5>Solution</h5>
+                <p>A dashboard that turns official BPS data into clear numbers. The fields it tracks are set in one file.</p>
+              </div>
+              <div class="item note sage">
+                <h5>Result</h5>
+                <p>Five fields side by side, each with its latest number of workers and the change from a year before.</p>
+              </div>
+              <div class="item note butter">
+                <h5>Effect</h5>
+                <p>Job seekers can see which fields are big and growing before they choose what to learn.</p>
+              </div>
             </div>
-          </article>
+          </div>
 
+          <div class="project">
+            <article class="item card-box project-card" data-aos="fade-up">
+              <img src="assets/media/images/TumbasNasi.png" class="centered" alt="Tumbas Nasi start screen" />
+              <div class="card-text">
+                <h4>Tumbas Nasi</h4>
+                <p>A rice-ordering dashboard for my dorm.</p>
+                <p class="tags"><span>JavaScript</span><span>Google Sheets</span><span>Apps Script</span></p>
+                <p class="links"><a href="https://github.com/rachelliacs/tumbasnasi">Code</a></p>
+              </div>
+            </article>
+            <div class="steps">
+              <div class="item note mauve">
+                <h5>Problem</h5>
+                <p>Organizing everyone’s meals each day was confusing, and there was no structured weekly record.</p>
+              </div>
+              <div class="item note">
+                <h5>Solution</h5>
+                <p>One page to order morning, afternoon and evening meals, saved straight to Google Sheets.</p>
+              </div>
+              <div class="item note sage">
+                <h5>Result</h5>
+                <p>Today’s orders, the staff on duty and each person’s weekly payment, all in one place.</p>
+              </div>
+              <div class="item note butter">
+                <h5>Effect</h5>
+                <p>Less to coordinate by hand each day, and a clear record of every week.</p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <h3 class="heading subheading"><small>Internship</small> Websites</h3>
-        <div class="grid">
-          <a href="https://cryptozy.webflow.io/" class="project project-small">
-            <img src="assets/media/images/IlliyinStudio-Cryptozy.png" alt="" />
-            <div class="project-text">
-              <h4>Cryptozy</h4>
-              <p>Webflow</p>
+        <div class="frame">
+          <h3 class="label sand">2. Internship Websites</h3>
+          <div class="grid">
+            <div class="item taped butter">
+              <a href="https://cryptozy.webflow.io/" class="card-box">
+                <img src="assets/media/images/IlliyinStudio-Cryptozy.png" alt="" />
+                <div class="card-text">
+                  <h4>Cryptozy</h4>
+                  <p>Webflow</p>
+                </div>
+              </a>
             </div>
-          </a>
-          <a href="https://showcasy.webflow.io/" class="project project-small">
-            <img src="assets/media/images/IlliyinStudio-Showcasy.png" alt="" />
-            <div class="project-text">
-              <h4>Showcasy</h4>
-              <p>Webflow</p>
+            <div class="item taped sage">
+              <a href="https://showcasy.webflow.io/" class="card-box">
+                <img src="assets/media/images/IlliyinStudio-Showcasy.png" alt="" />
+                <div class="card-text">
+                  <h4>Showcasy</h4>
+                  <p>Webflow</p>
+                </div>
+              </a>
             </div>
-          </a>
-          <div class="project project-small">
-            <img src="assets/media/images/IlliyinStudio-1SmartMedia.png" alt="" />
-            <div class="project-text">
-              <h4>1SmartMedia</h4>
-              <p>WordPress</p>
+            <div class="item taped mauve">
+              <div class="card-box">
+                <img src="assets/media/images/IlliyinStudio-1SmartMedia.png" alt="" />
+                <div class="card-text">
+                  <h4>1SmartMedia</h4>
+                  <p>WordPress</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- My Hobby: the list of articles is made from the files in src/blog -->
-        <div id="blog">
-          <h3 class="heading subheading"><small>My</small> Hobby</h3>
-          <p class="hobby-text">When I’m not building websites, I enjoy writing.</p>
-          <!-- posts -->
+        <div class="frame" id="blog">
+          <h3 class="label mauve">3. My Hobby</h3>
+          <div class="hobby">
+            <div class="item note sand" data-to=".post-card">When I’m not building websites, I enjoy writing.</div>
+            <div class="posts">
+            <!-- posts -->
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- Experience -->
       <section class="wrap" id="experience">
         <h2 class="heading"><small>My</small> Learning <small>Journey</small></h2>
-        <div class="row-item">
-          <p>Dec 2026 – Present</p>
-          <div>
-            <h3>Forward Deployed Engineer Intern, SkillMe</h3>
-            <p>Working with Python, REST APIs, Streamlit and technical documentation.</p>
+        <div class="path">
+          <div class="item note sand">
+            <p class="date">Jan 2023 – Dec 2023</p>
+            <h3>Front-End Web Developer Intern, Illiyin Studio</h3>
+            <p>Built websites with Webflow and WordPress.</p>
           </div>
-        </div>
-        <div class="row-item">
-          <p>Apr 2025 – Present</p>
-          <div>
+          <div class="item note mauve">
+            <p class="date">Apr 2025 – Present</p>
             <h3>Junior Web Developer, Pinecone Agency</h3>
             <p>Building websites with Webflow.</p>
           </div>
-        </div>
-        <div class="row-item">
-          <p>Jan 2023 – Dec 2023</p>
-          <div>
-            <h3>Front-End Web Developer Intern, Illiyin Studio</h3>
-            <p>Built websites with Webflow and WordPress.</p>
+          <div class="item note">
+            <p class="date">Dec 2026 – Present</p>
+            <h3>Forward Deployed Engineer Intern, SkillMe</h3>
+            <p>Working with Python, REST APIs, Streamlit and technical documentation.</p>
           </div>
         </div>
       </section>
@@ -139,15 +199,15 @@
       <section class="wrap" id="skills">
         <h2 class="heading"><small>My</small> Skills</h2>
         <div class="grid">
-          <div class="card-box">
+          <div class="item note sage">
             <h3>Web</h3>
             <p>HTML, CSS, Webflow, WordPress</p>
           </div>
-          <div class="card-box">
+          <div class="item note butter">
             <h3>Data</h3>
             <p>Python, REST APIs, Streamlit</p>
           </div>
-          <div class="card-box">
+          <div class="item note mauve">
             <h3>Tools</h3>
             <p>Git, GitHub, Figma, VS Code</p>
           </div>
@@ -156,20 +216,25 @@
 
       <!-- About -->
       <section class="wrap about" id="about">
-        <img src="assets/media/images/rachel.jpg" class="photo" alt="Rachel" />
+        <div class="photo"><img src="assets/media/images/rachel.jpg" alt="Rachel" /></div>
         <div>
           <h2 class="heading"><small>About</small> Me</h2>
           <p>Junior web developer and Islamic community development student based in Surabaya, Indonesia.</p>
-          <h3>STID Al-Hadid Surabaya · Sep 2024 – Aug 2028</h3>
-          <p>Bachelor of Social Science, Islamic Community Development</p>
-          <h3>SMK Negeri 4 Malang · Jun 2021 – May 2024</h3>
-          <p>Software Engineering, Software and Game Development</p>
+          <div class="item note sage">
+            <h3>STID Al-Hadid Surabaya · Sep 2024 – Aug 2028</h3>
+            <p>Bachelor of Social Science, Islamic Community Development</p>
+          </div>
+          <div class="item note sand">
+            <h3>SMK Negeri 4 Malang · Jun 2021 – May 2024</h3>
+            <p>Software Engineering, Software and Game Development</p>
+          </div>
         </div>
       </section>
 
       <!-- Contact -->
       <section class="wrap" id="contact">
         <div class="contact" data-aos="fade-up">
+          <svg class="contact-tail" viewBox="0 0 64 42" aria-hidden="true"><path d="M0 42C14 38 22 22 22 5c0-5 5-6 8-2 8 15 18 32 34 39z" /></svg>
           <h2><small>Let’s</small> Connect!</h2>
           <p>Have a project or a question? Send me an email.</p>
           <div class="buttons">
@@ -182,6 +247,13 @@
     </main>
 
     <footer class="footer">© 2027 Rachellia Citra Suryaningsih</footer>
+
+    <!-- Stamps that appear on click -->
+    <template id="stamps">
+      <svg viewBox="0 0 40 40"><g fill="#f3d98c" stroke="#fff" stroke-width="1.5"><circle cx="20" cy="9" r="7" /><circle cx="30.5" cy="16.6" r="7" /><circle cx="26.5" cy="29" r="7" /><circle cx="13.5" cy="29" r="7" /><circle cx="9.5" cy="16.6" r="7" /></g><circle cx="20" cy="20" r="6" fill="#c79aa8" /></svg>
+      <svg viewBox="0 0 40 40"><path d="M20 35C4 24 4 8 13 8c4 0 6 3 7 5 1-2 3-5 7-5 9 0 9 16-7 27z" fill="#c79aa8" stroke="#fff" stroke-width="2" /></svg>
+    </template>
+    <script type="module" src="assets/js/board.js"></script>
 
     <!-- Scroll animations -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>

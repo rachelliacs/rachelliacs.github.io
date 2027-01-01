@@ -1,21 +1,148 @@
+@use "sass:list";
+@use "sass:math";
+
+// Board: the dotted background of the home page
+.board {
+  position: relative;
+  overflow: clip; // things dragged to the edge never make the page scroll sideways
+  background-image: radial-gradient($color-dots 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+// The arrows are drawn by assets/js/board.js
+.arrows {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: $color-arrow;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// Anything visitors can drag
+.item {
+  position: relative;
+  z-index: 2;
+  cursor: grab;
+
+  &.held {
+    z-index: 6;
+    cursor: grabbing;
+    filter: drop-shadow(0 12px 16px rgba($color-name, .28));
+  }
+}
+
+// Flower or heart that appears on click
+.stamp {
+  position: absolute;
+  z-index: 7;
+  width: 46px;
+  translate: -50% -50%;
+  pointer-events: none;
+  animation: pop .25s ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes pop {
+  from { scale: 0; }
+  70% { scale: 1.2; }
+}
+
+// Colors for notes, circles, tape and labels
+.mauve { --color: #{$color-mauve}; }
+.sage { --color: #{$color-sage}; }
+.sand { --color: #{$color-sand}; }
+.butter { --color: #{$color-butter}; }
+
+// Sticky notes, slightly tilted
+.note {
+  padding: 18px 20px;
+  border-radius: 3px;
+  color: $color-name;
+  background-color: var(--color, #{$color-primary});
+  box-shadow: 0 6px 12px -6px rgba($color-name, .35);
+  line-height: 1.45;
+  rotate: -1deg;
+
+  &:nth-child(even) {
+    rotate: 1deg;
+  }
+}
+
+// White cards
+.card-box {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  color: $color-muted;
+  background-color: $color-white;
+  box-shadow: 0 8px 20px -12px rgba($color-name, .5);
+
+  img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+
+  .centered {
+    object-position: center;
+  }
+}
+
+.card-text {
+  padding: 16px 20px 20px;
+}
+
+// Board sections with a label on top
+.frame {
+  position: relative;
+  scroll-margin-top: 40px; // keeps the label visible when a link jumps here
+  padding: 52px 36px 40px;
+  border: 1px solid $color-frame;
+  border-radius: 20px;
+  background-color: rgba($color-white, .6);
+
+  & + & {
+    margin-top: 56px;
+  }
+}
+
+.label {
+  position: absolute;
+  top: -17px;
+  left: 24px;
+  padding: 5px 16px;
+  border-radius: 10px;
+  background-color: var(--color, #{$color-primary});
+}
+
 // Intro
 section.intro {
-  padding-top: 72px;
-  padding-bottom: 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 32px;
+  align-items: center;
+  min-height: 592px;
 
   h1 {
     color: $color-name;
     letter-spacing: -.01em;
   }
 
-  // The line next to your name
+  // The line under your name
   h1 span {
+    display: block;
     color: $color-muted;
-    font-size: calc(1.425rem + 2.1vw); // smaller on small screens
-
-    @media (min-width: 1200px) {
-      font-size: 3rem;
-    }
+    font-size: 3rem;
   }
 }
 
@@ -35,59 +162,87 @@ section.intro {
   line-height: 28px;
 }
 
+// Idea map next to the intro
+.ideas {
+  position: relative;
+  height: 430px;
+
+  > * {
+    position: absolute;
+  }
+
+  .note {
+    top: 176px;
+    left: 220px;
+    width: 160px;
+  }
+}
+
+.circle {
+  display: grid;
+  place-items: center;
+  top: 24px;
+  left: 0;
+  width: 148px;
+  height: 148px;
+  padding: 14px;
+  border: 2px solid rgba($color-name, .25);
+  border-radius: 50%;
+  color: $color-name;
+  background-color: var(--color, #{$color-primary});
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+
+  & + & {
+    top: 262px;
+    left: 16px;
+  }
+}
+
+.cursor {
+  top: 276px;
+  left: 296px;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+
+  svg {
+    width: 20px;
+  }
+
+  span {
+    margin: 15px 0 0 -3px;
+    padding: 3px 11px;
+    border-radius: 4px 14px 14px;
+    color: $color-white;
+    background-color: $color-cursor;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
 // Projects
-.projects {
-  display: grid;
-  gap: 16px;
+.project + .project {
+  margin-top: 64px;
+  padding-top: 56px;
+  border-top: 2px dashed $color-frame;
 }
 
-.project {
-  display: block;
-  overflow: hidden;
-  border-radius: 12px;
-  color: $color-muted;
-  background-color: $color-white;
-
-  img {
-    display: block;
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    object-position: left top;
-  }
-
-  .centered {
-    object-position: center;
-  }
-}
-
-.project-large {
+.project-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
 
   img {
     height: 100%;
-    min-height: 260px;
+    aspect-ratio: 1.9;
   }
-}
 
-.project-small img {
-  height: auto;
-  aspect-ratio: 2.2;
-  // Hides the browser bar, scrollbar and taskbar in the screenshots
-  object-position: left 56%;
-  transform: scale(1.03);
-  transform-origin: left center;
-}
-
-.project-text {
-  padding: 16px 20px 20px;
-}
-
-.strong {
-  margin-top: 8px;
-  color: $color-name;
-  font-weight: 500;
+  .card-text {
+    padding: 24px 32px;
+  }
 }
 
 .tags {
@@ -107,67 +262,168 @@ section.intro {
 .links {
   margin-top: 12px;
   font-weight: 600;
+
+  a {
+    color: inherit;
+  }
 }
 
-.subheading {
-  margin: 48px 0 24px;
-  font-size: 2rem;
-}
-
-// Rows with a date on the left: Experience and Blog
-.row-item {
+// Problem, Solution, Result, Effect
+.steps {
   display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 4px 24px;
-  padding: 16px 0;
-  border-top: 1px solid $color-border;
-  color: $color-muted;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 44px;
+  margin-top: 32px;
+
+  .note {
+    padding: 16px 18px 20px;
+  }
+
+  h5 {
+    margin-bottom: 6px;
+  }
 }
 
-// The heading already has a line, so the first row does not need one
-.row-item:first-of-type {
-  padding-top: 0;
-  border-top: 0;
+// Internship websites, held by a piece of tape
+.taped {
+  rotate: -1deg;
+
+  &:nth-child(even) {
+    rotate: 1deg;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    z-index: 1;
+    width: 76px;
+    height: 22px;
+    translate: -50%;
+    rotate: -3deg;
+    background-color: var(--color);
+    opacity: .85;
+  }
+
+  img {
+    aspect-ratio: 2.2;
+    // Hides the browser bar, scrollbar and taskbar in the screenshots
+    object-position: left 56%;
+    scale: 1.03;
+  }
 }
 
-.hobby-text {
-  margin-bottom: 20px;
+// My Hobby
+.hobby {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
 }
 
-// Skills
-.card-box {
-  padding: 16px 20px;
-  border-radius: 12px;
-  background-color: $color-white;
+.posts {
+  display: grid;
+  gap: 20px;
+
+  .card-text {
+    padding: 28px 30px;
+  }
+
+  h4 {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid $color-primary;
+  }
+}
+
+.strong {
+  margin-top: 8px;
+  color: $color-name;
+  font-weight: 500;
+}
+
+// My Learning Journey
+.path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px;
+
+  .note:nth-child(even) {
+    margin-top: 56px;
+  }
+}
+
+.date {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background-color: rgba($color-white, .65);
+  font-size: 14px;
 }
 
 // About
 .about {
   display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 32px;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 48px;
   align-items: center;
 
-  h2 {
-    margin-bottom: 8px;
+  .note {
+    margin-top: 18px;
+    rotate: -.6deg;
+
+    &:nth-child(even) {
+      rotate: .6deg;
+    }
+  }
+}
+
+// Draws a flower with 8 petals, used to cut out the photo
+@function flower() {
+  $points: ();
+
+  @for $i from 0 to 144 {
+    $angle: $i * 2.5deg;
+    $size: 46.5% + 3.5% * math.cos($angle * 8);
+    $x: 50% + $size * math.cos($angle);
+    $y: 50% + $size * math.sin($angle);
+    $points: list.append($points, math.div(math.round($x * 10), 10) math.div(math.round($y * 10), 10), comma);
   }
 
-  h3 {
-    margin-top: 12px;
-  }
+  @return polygon($points);
 }
 
 .photo {
-  width: 240px;
-  aspect-ratio: 1; // square, like the original photo
-  border-radius: 60px 0;
-  object-fit: cover;
+  --flower: #{flower()};
+  position: relative;
+
+  // The mauve flower behind it
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    background-color: $color-mauve;
+    clip-path: var(--flower);
+    rotate: 22.5deg;
+  }
+
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    clip-path: var(--flower);
+  }
 }
 
-// Contact
+// Contact: a speech bubble coming from the photo
 .contact {
-  padding: 40px;
-  border-radius: 50px 0;
+  position: relative;
+  padding: 48px 56px;
+  border-radius: 40px;
   color: $color-name;
   background-color: $color-primary;
 
@@ -182,20 +438,132 @@ section.intro {
   }
 }
 
+.contact-tail {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 104px;
+  width: 64px;
+  fill: $color-primary;
+}
+
+// Small laptops
+@media (max-width: 1239px) {
+  section.intro {
+    grid-template-columns: minmax(0, 1fr) 370px;
+    gap: 16px;
+
+    h1 span {
+      font-size: 2.25rem;
+    }
+  }
+
+  .frame {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .steps {
+    gap: 36px;
+
+    .note {
+      padding: 14px 14px 18px;
+      font-size: 15px;
+    }
+  }
+
+  .hobby {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .path {
+    gap: 36px;
+  }
+
+  .about {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+
+// Tablets
+@media (max-width: 991px) {
+  section.intro, .hobby, .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ideas {
+    width: 380px;
+    margin: 0 auto;
+  }
+
+  // The steps go round: right, down, left
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+
+    .note:nth-child(3) {
+      order: 4;
+    }
+
+    .note:nth-child(4) {
+      order: 3;
+    }
+  }
+
+  .photo {
+    width: 240px;
+    margin-left: 12px;
+  }
+}
+
 // Phones
 @media (max-width: 767px) {
-  section.intro {
-    padding-top: 40px;
-    padding-bottom: 40px;
+  .frame {
+    padding: 44px 16px 24px;
   }
 
-  .project-large, .row-item, .about {
-    grid-template-columns: 1fr;
+  .ideas {
+    width: 340px;
+    margin-left: calc(50% - 170px);
+
+    .note {
+      top: 166px;
+      left: 194px;
+      width: 146px;
+    }
   }
 
-  .project-large img {
-    height: 200px;
-    min-height: 0;
+  .circle {
+    width: 126px;
+    height: 126px;
+    font-size: 15px;
+
+    & + & {
+      left: 0;
+    }
+  }
+
+  .cursor {
+    left: 212px;
+  }
+
+  .project-card {
+    grid-template-columns: minmax(0, 1fr);
+
+    .card-text {
+      padding: 18px 20px 22px;
+    }
+  }
+
+  .steps, .path {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+
+    .note:nth-child(n) {
+      order: 0;
+      margin-top: 0;
+    }
   }
 
   .contact {

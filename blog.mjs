@@ -55,16 +55,16 @@ export const blog = (src) => {
   const renderList = () =>
     getPosts()
       .map(
-        (post) => `<a href="/blog/${post.slug}.html" class="row-item">
-          <p>${post.date}</p>
-          <div>
-            <h4>${post.title}${post.draft ? ' (draft)' : ''}</h4>
-            <p>${post.summary}</p>
-            <p class="strong">Read Article</p>
-          </div>
-        </a>`,
+        (post) => `<div class="item post-card">
+              <a href="/blog/${post.slug}.html" class="card-box card-text">
+                <p>${post.date}</p>
+                <h4>${post.title}${post.draft ? ' (draft)' : ''}</h4>
+                <p>${post.summary}</p>
+                <p class="strong">Read Article</p>
+              </a>
+            </div>`,
       )
-      .join('\n        ') || '<p>My first article is coming soon.</p>';
+      .join('\n            ') || '<p>My first article is coming soon.</p>';
 
   const findPost = (path) => getPosts().find((post) => path === dir + post.slug + '.html');
 

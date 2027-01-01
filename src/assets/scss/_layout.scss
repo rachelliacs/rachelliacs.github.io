@@ -1,14 +1,14 @@
 // Centers the content and leaves room for the side links
 .wrap {
-  max-width: 1152px;
+  max-width: 1280px;
   margin: 0 auto;
   padding-right: 128px;
   padding-left: 128px;
 }
 
 section.wrap {
-  padding-top: 40px;
-  padding-bottom: 40px;
+  padding-top: 56px;
+  padding-bottom: 56px;
 }
 
 // Header
@@ -85,7 +85,7 @@ section.wrap {
 .button {
   padding: 8px 20px;
   border: 2px solid $color-muted;
-  border-radius: 8px;
+  border-radius: 99px;
   color: $color-name;
   font-weight: 500;
 }
@@ -99,8 +99,8 @@ section.wrap {
 // Three equal columns
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
 }
 
 // Footer

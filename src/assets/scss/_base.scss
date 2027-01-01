@@ -15,7 +15,7 @@ a {
 }
 
 // Two-tone headings: big dark words, with smaller grey words in <small>
-h2, .subheading {
+h2 {
   margin-bottom: 32px;
   color: $color-name;
   letter-spacing: -.01em;
@@ -44,6 +44,6 @@ h2, .subheading {
   }
 }
 
-h3, h4 {
+h3, h4, h5 {
   line-height: 1.4;
 }

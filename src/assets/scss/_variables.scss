@@ -4,7 +4,16 @@ $color-background: #EBEEFF;
 $color-white: #FFFFFF;
 $color-muted: #9498AF; // regular text
 $color-name: #717184; // headings
-$color-border: #C3C0E6;
+
+// Board colors
+$color-mauve: #EAD6DC;
+$color-sage: #D6DFCC;
+$color-sand: #EEE2CF;
+$color-butter: #F6E6B4;
+$color-dots: #D9D8F5;
+$color-frame: #DCD9F6;
+$color-arrow: #B9B2EA;
+$color-cursor: #A79DE8;
 
 // Bootstrap settings (these names come from Bootstrap)
 $primary: $color-primary;
@@ -23,3 +32,4 @@ $h1-font-size: 6rem;
 $h2-font-size: 3rem;
 $h3-font-size: 1.125rem;
 $h4-font-size: 1.125rem;
+$h5-font-size: 1.125rem;
