@@ -1,4 +1,4 @@
-// Makes the home page work like a board: arrows, stamps on click, and dragging with a mouse
+// Makes the home page work like a board: arrows, calm animations, stamps on click, and dragging with a mouse
 const board = document.querySelector('.board');
 
 // ---------- Arrows ----------
@@ -13,7 +13,11 @@ board.querySelectorAll('[data-to]').forEach((item) => {
 });
 
 const svg = board.querySelector('.arrows');
-const paths = links.map(() => svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path')));
+const paths = links.map(() => {
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('pathLength', 1); // lets the CSS draw every arrow the same way, long or short
+  return svg.appendChild(path);
+});
 
 const drawArrows = () => {
   const origin = board.getBoundingClientRect();
@@ -38,20 +42,74 @@ const drawArrows = () => {
       const end = bx - d * (b.width / 2 + gap);
       const bend = end - d * 10;
       const mid = (start + bend) / 2;
-      paths[i].setAttribute('d', `M${start} ${ay} C${mid} ${ay} ${mid} ${by} ${bend} ${by} L${end} ${by} M${end - d * 6} ${by - 5} L${end} ${by} L${end - d * 6} ${by + 5}`);
+      paths[i].setAttribute('d', `M${start} ${ay} C${mid} ${ay} ${mid} ${by} ${bend} ${by} L${end} ${by} L${end - d * 6} ${by - 5} L${end} ${by} L${end - d * 6} ${by + 5}`);
     } else {
       // Above each other
       const d = by > ay ? 1 : -1;
       const start = ay + d * (a.height / 2 + gap);
       const end = by - d * (b.height / 2 + gap);
       const mid = (start + end) / 2;
-      paths[i].setAttribute('d', `M${ax} ${start} C${ax} ${mid} ${bx} ${mid} ${bx} ${end} M${bx - 5} ${end - d * 6} L${bx} ${end} L${bx + 5} ${end - d * 6}`);
+      paths[i].setAttribute('d', `M${ax} ${start} C${ax} ${mid} ${bx} ${mid} ${bx} ${end} L${bx - 5} ${end - d * 6} L${bx} ${end} L${bx + 5} ${end - d * 6}`);
     }
   });
 };
 
 new ResizeObserver(drawArrows).observe(board);
 document.fonts.ready.then(drawArrows);
+
+// ---------- Calm animations ----------
+// Things fade in once when you scroll to them, then their arrows are drawn one after another.
+// Skipped for visitors who turned off animations on their device.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const pause = () => new Promise((done) => setTimeout(done, 600)); // time for a fade or an arrow to finish
+  const isReached = (element) => element.getBoundingClientRect().top < innerHeight * 0.9;
+
+  // What is already on screen stays visible, so the page never flashes
+  const hidden = new Set([...board.querySelectorAll('.item, .contact')].filter((element) => !isReached(element)));
+  hidden.forEach((element) => element.classList.add('waiting'));
+  paths.forEach((path) => path.classList.add('waiting'));
+
+  const queues = new Map(); // each group draws one arrow at a time
+  const started = new Set();
+
+  const drawReachedArrows = () => {
+    const blocked = new Set();
+    links.forEach(([from, to], i) => {
+      const group = to.parentElement;
+      if (started.has(i) || blocked.has(group)) return;
+      if (hidden.has(from) || hidden.has(to)) {
+        blocked.add(group); // keeps the arrows of a group in order
+        return;
+      }
+      started.add(i);
+      const previous = queues.get(group) ?? Promise.resolve();
+      queues.set(
+        group,
+        previous.then(pause).then(() => {
+          drawArrows();
+          paths[i].classList.remove('waiting');
+        }),
+      );
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = new Set(entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target));
+      if (!visible.size) return;
+      hidden.forEach((element) => {
+        if (!visible.has(element) && !isReached(element)) return;
+        element.classList.remove('waiting');
+        hidden.delete(element);
+        observer.unobserve(element);
+      });
+      drawReachedArrows();
+    },
+    { rootMargin: '0px 0px -10% 0px' },
+  );
+  hidden.forEach((element) => observer.observe(element));
+  drawReachedArrows();
+}
 
 // ---------- Stamps ----------
 // Every click leaves a flower, then a heart, then a flower...

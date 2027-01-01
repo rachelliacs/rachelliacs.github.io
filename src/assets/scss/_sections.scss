@@ -1,6 +1,3 @@
-@use "sass:list";
-@use "sass:math";
-
 // Board: the dotted background of the home page
 .board {
   position: relative;
@@ -34,6 +31,40 @@
     z-index: 6;
     cursor: grabbing;
     filter: drop-shadow(0 12px 16px rgba($color-name, .28));
+  }
+}
+
+// Calm animations. "waiting" is added and removed by board.js when you scroll.
+@media (prefers-reduced-motion: no-preference) {
+  .item, .contact {
+    transition: opacity .6s ease-out, transform .6s ease-out, rotate .5s ease-out, box-shadow .5s ease-out;
+
+    &.waiting {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  .arrows path {
+    stroke-dasharray: 1.1;
+    transition: stroke-dashoffset .6s ease-in-out, opacity .1s;
+
+    &.waiting {
+      stroke-dashoffset: 1.1;
+      opacity: 0;
+    }
+  }
+
+  // Notes and taped cards straighten and lift a little under the mouse
+  @media (hover: hover) {
+    .board .item:hover:not(.card-box, .waiting) {
+      transform: scale(1.02);
+      rotate: 0deg;
+    }
+
+    .board .note:hover {
+      box-shadow: 0 12px 20px -8px rgba($color-name, .4);
+    }
   }
 }
 
@@ -380,42 +411,22 @@ section.intro {
   }
 }
 
-// Draws a flower with 8 petals, used to cut out the photo
-@function flower() {
-  $points: ();
-
-  @for $i from 0 to 144 {
-    $angle: $i * 2.5deg;
-    $size: 46.5% + 3.5% * math.cos($angle * 8);
-    $x: 50% + $size * math.cos($angle);
-    $y: 50% + $size * math.sin($angle);
-    $points: list.append($points, math.div(math.round($x * 10), 10) math.div(math.round($y * 10), 10), comma);
-  }
-
-  @return polygon($points);
-}
-
+// Your photo, like a print taped to the board
 .photo {
-  --flower: #{flower()};
-  position: relative;
-
-  // The mauve flower behind it
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -12px;
-    background-color: $color-mauve;
-    clip-path: var(--flower);
-    rotate: 22.5deg;
-  }
+  padding: 10px 10px 40px;
+  border-radius: 4px;
+  background-color: $color-white;
+  box-shadow: 0 8px 20px -10px rgba($color-name, .5);
+  rotate: -2deg;
 
   img {
-    position: relative;
     display: block;
     width: 100%;
     aspect-ratio: 1;
+    border-radius: 2px;
     object-fit: cover;
-    clip-path: var(--flower);
+    object-position: center;
+    scale: none;
   }
 }
 
@@ -512,8 +523,7 @@ section.intro {
   }
 
   .photo {
-    width: 240px;
-    margin-left: 12px;
+    width: 260px;
   }
 }
 
